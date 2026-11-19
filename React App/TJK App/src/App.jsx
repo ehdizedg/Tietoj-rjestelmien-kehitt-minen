@@ -7,7 +7,7 @@ import LoginPage from './pages/login.jsx'
 import LoginSuccessPage from './pages/loginSuccess.jsx'
 import ProfilePage from './pages/profile.jsx'
 import AdminPage from './pages/Admin.jsx'
-import testData from './components/Test_Data.json'
+import { initialProducts, initialUsers } from './data.js'
 
 const SESSION_USER_KEY = 'kirja-kauppa-user'
 const ADMIN_IDS_KEY = 'kirja-kauppa-admin-ids'
@@ -34,7 +34,7 @@ function getSavedCustomerOrders() {
 function getInitialUsers() {
   const savedAdminIds = new Set(getSavedAdminIds())
   const savedCustomerOrders = getSavedCustomerOrders()
-  return testData.users.map((user) => ({
+  return initialUsers.map((user) => ({
     ...user,
     isAdmin: user.isAdmin === true || savedAdminIds.has(user.id),
     purchaseHistory: [
@@ -67,7 +67,7 @@ function getSavedUser() {
 
 function App() {
   const [cartItems, setCartItems] = useState([])
-  const [products, setProducts] = useState(testData.products)
+  const [products, setProducts] = useState(initialProducts)
   const [users, setUsers] = useState(getInitialUsers)
   const [currentUser, setCurrentUser] = useState(getSavedUser)
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0)
@@ -217,8 +217,28 @@ function App() {
         </nav>
       </header>
       <Routes>
-        <Route path="/" element={<MainPage products={products} onAddToCart={addToCart} />} />
-        <Route path="/mainPage" element={<MainPage products={products} onAddToCart={addToCart} />} />
+        <Route
+          path="/"
+          element={(
+            <MainPage
+              products={products}
+              users={users}
+              userId={currentUser?.id ?? users[0]?.id}
+              onAddToCart={addToCart}
+            />
+          )}
+        />
+        <Route
+          path="/mainPage"
+          element={(
+            <MainPage
+              products={products}
+              users={users}
+              userId={currentUser?.id ?? users[0]?.id}
+              onAddToCart={addToCart}
+            />
+          )}
+        />
         <Route
           path="/admin"
           element={currentUser?.isAdmin ? (

@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import testData from '../components/Test_Data.json'
+import { initialUsers } from '../data.js'
 
-export default function LoginPage({ onLogin, users = testData.users }) {
+export default function LoginPage({ onLogin, users = initialUsers }) {
 	const navigate = useNavigate()
 	const [passwordVisible, setPasswordVisible] = useState(false)
 	const [status, setStatus] = useState({ message: '', isError: false })

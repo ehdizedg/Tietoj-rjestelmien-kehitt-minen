@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import testData from './Test_Data.json'
+import { initialProducts, initialUsers } from '../data.js'
 import Recommended from './Recommended.jsx'
 import AboutFooter from '../pages/about.jsx'
 
@@ -8,7 +8,12 @@ const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
 	currency: 'EUR',
 }).format(price)
 
-export default function MainPage({ onAddToCart, products = testData.products }) {
+export default function MainPage({
+	onAddToCart,
+	products = initialProducts,
+	users = initialUsers,
+	userId = users[0]?.id,
+}) {
 	const [selectedId, setSelectedId] = useState(products[0].id)
 	const selectedProduct = products.find((product) => product.id === selectedId)
 
@@ -34,8 +39,8 @@ export default function MainPage({ onAddToCart, products = testData.products }) 
 					</div>
 					<Recommended
 						products={products}
-						users={testData.users}
-						userId={testData.users[0]?.id}
+						users={users}
+						userId={userId}
 						excludeProductId={selectedId}
 					/>
 				</aside>
