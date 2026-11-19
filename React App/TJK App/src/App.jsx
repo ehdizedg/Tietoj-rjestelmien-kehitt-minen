@@ -11,6 +11,7 @@ import testData from './components/Test_Data.json'
 
 const SESSION_USER_KEY = 'kirja-kauppa-user'
 const ADMIN_IDS_KEY = 'kirja-kauppa-admin-ids'
+const CUSTOMER_ORDERS_KEY = 'kirja-kauppa-customer-orders'
 
 function getSavedAdminIds() {
   try {
@@ -21,11 +22,27 @@ function getSavedAdminIds() {
   }
 }
 
+function getSavedCustomerOrders() {
+  try {
+    const savedOrders = JSON.parse(window.localStorage.getItem(CUSTOMER_ORDERS_KEY) ?? '[]')
+    return Array.isArray(savedOrders) ? savedOrders : []
+  } catch {
+    return []
+  }
+}
+
 function getInitialUsers() {
   const savedAdminIds = new Set(getSavedAdminIds())
+  const savedCustomerOrders = getSavedCustomerOrders()
   return testData.users.map((user) => ({
     ...user,
     isAdmin: user.isAdmin === true || savedAdminIds.has(user.id),
+    purchaseHistory: [
+      ...(user.purchaseHistory ?? []),
+      ...savedCustomerOrders
+        .filter((savedOrder) => savedOrder?.customerEmail === user.email && savedOrder.order)
+        .map(({ order }) => order),
+    ],
   }))
 }
 
@@ -86,6 +103,43 @@ function App() {
 
   function removeFromCart(productId) {
     setCartItems((currentItems) => currentItems.filter((item) => item.id !== productId))
+  }
+
+  function purchaseCart() {
+    if (!currentUser || cartItems.length === 0) {
+      return { success: false, message: 'Kirjaudu sisään ja lisää tuotteita ostoskoriin.' }
+    }
+
+    const order = {
+      orderId: `ORD-${Date.now()}`,
+      purchasedAt: new Date().toISOString(),
+      items: cartItems.map((item) => ({
+        productId: item.id,
+        productName: item.name,
+        quantity: item.quantity,
+        unitPrice: item.price,
+      })),
+      total: cartItems.reduce((total, item) => total + item.price * item.quantity, 0),
+    }
+    const savedOrders = [
+      { customerEmail: currentUser.email, order },
+      ...getSavedCustomerOrders(),
+    ]
+
+    try {
+      window.localStorage.setItem(CUSTOMER_ORDERS_KEY, JSON.stringify(savedOrders))
+    } catch {
+      return { success: false, message: 'Tilausta ei voitu tallentaa. Yritä uudelleen.' }
+    }
+
+    const purchaseHistory = [order, ...(currentUser.purchaseHistory ?? [])]
+    setUsers((currentUsers) => currentUsers.map((user) => (
+      user.email === currentUser.email ? { ...user, purchaseHistory } : user
+    )))
+    setCurrentUser({ ...currentUser, purchaseHistory })
+    setCartItems([])
+
+    return { success: true, orderId: order.orderId }
   }
 
   function handleLogin(user) {
@@ -189,8 +243,10 @@ function App() {
           element={
             <CartPage
               cartItems={cartItems}
+              currentUser={currentUser}
               onQuantityChange={updateQuantity}
               onRemove={removeFromCart}
+              onPurchase={purchaseCart}
             />
           }
         />

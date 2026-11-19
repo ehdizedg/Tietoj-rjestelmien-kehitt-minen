@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
@@ -5,8 +6,19 @@ const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
 	currency: 'EUR',
 }).format(price)
 
-export default function CartPage({ cartItems, onQuantityChange, onRemove }) {
+export default function CartPage({ cartItems, currentUser, onQuantityChange, onRemove, onPurchase }) {
+	const [purchaseFeedback, setPurchaseFeedback] = useState({ message: '', isError: false })
 	const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+
+	function handlePurchase() {
+		const result = onPurchase()
+		setPurchaseFeedback({
+			message: result.success
+				? `Tilaus ${result.orderId} tehtiin onnistuneesti.`
+				: result.message,
+			isError: !result.success,
+		})
+	}
 
 	if (cartItems.length === 0) {
 		return (
@@ -14,6 +26,15 @@ export default function CartPage({ cartItems, onQuantityChange, onRemove }) {
 				<section className="cart-empty" aria-labelledby="cart-title">
 					<h1 id="cart-title">Ostoskori</h1>
 					<p>Ostoskorisi on vielä tyhjä.</p>
+					{purchaseFeedback.message && (
+						<p
+							className={`login-status ${purchaseFeedback.isError ? 'is-error' : 'is-success'}`}
+							role="status"
+							aria-live="polite"
+						>
+							{purchaseFeedback.message}
+						</p>
+					)}
 					<Link className="cart-button" to="/mainPage">Tutustu tuotteisiin</Link>
 				</section>
 			</main>
@@ -77,11 +98,29 @@ export default function CartPage({ cartItems, onQuantityChange, onRemove }) {
 							<span>Välisumma</span>
 							<strong>{formatPrice(subtotal)}</strong>
 						</div>
-						<p className="cart-summary__note">Toimituskulut lasketaan kassalla.</p>
+						<p className="cart-summary__note">Testitilaus: maksua tai toimitusta ei käsitellä.</p>
 						<div className="cart-summary__total">
 							<span>Yhteensä</span>
 							<strong>{formatPrice(subtotal)}</strong>
 						</div>
+						{currentUser ? (
+							<button className="cart-button cart-checkout" type="button" onClick={handlePurchase}>
+								Tee tilaus
+							</button>
+						) : (
+							<Link className="cart-button cart-checkout" to="/login">
+								Kirjaudu sisään tilataksesi
+							</Link>
+						)}
+						{purchaseFeedback.message && (
+							<p
+								className={`login-status ${purchaseFeedback.isError ? 'is-error' : 'is-success'}`}
+								role="status"
+								aria-live="polite"
+							>
+								{purchaseFeedback.message}
+							</p>
+						)}
 					</aside>
 				</div>
 			</div>

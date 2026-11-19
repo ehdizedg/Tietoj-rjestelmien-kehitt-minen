@@ -870,6 +870,11 @@
   font-size: 15px;
 }
 
+.cart-summary .cart-checkout {
+  width: 100%;
+  margin-top: 18px;
+}
+
 .cart-empty {
   display: grid;
   justify-items: start;
