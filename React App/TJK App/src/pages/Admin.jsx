@@ -5,9 +5,16 @@ const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
 	currency: 'EUR',
 }).format(price)
 
+const formatDate = (date) => new Intl.DateTimeFormat('fi-FI', {
+	dateStyle: 'long',
+}).format(new Date(date))
+
 export default function AdminPage({ products, users, onAddProduct, onGrantAdmin }) {
 	const [status, setStatus] = useState('')
 	const [orderStatus, setOrderStatus] = useState('')
+	const customerOrders = users
+		.flatMap((user) => (user.purchaseHistory ?? []).map((order) => ({ user, order })))
+		.sort((first, second) => Date.parse(second.order.purchasedAt) - Date.parse(first.order.purchasedAt))
 	const [supplierOrders, setSupplierOrders] = useState(() => {
 		try {
 			const savedOrders = JSON.parse(window.localStorage.getItem('kirja-kauppa-supplier-orders') ?? '[]')
@@ -210,6 +217,46 @@ export default function AdminPage({ products, users, onAddProduct, onGrantAdmin 
 						)}
 					</div>
 				</div>
+			</section>
+			<section className="profile-section" aria-labelledby="admin-customer-orders-title">
+				<div className="profile-section__heading">
+					<h2 id="admin-customer-orders-title">Asiakastilaukset</h2>
+					<span>{customerOrders.length} tilausta</span>
+				</div>
+				{customerOrders.length ? (
+					<div className="purchase-history">
+						{customerOrders.map(({ user, order }, index) => (
+							<article
+								className="purchase-order"
+								key={`${user.id}-${user.email}-${order.orderId}-${index}`}
+							>
+								<header className="purchase-order__header">
+									<div>
+										<h3>Tilaus {order.orderId}</h3>
+										<p>{user.name} · {user.email} · {formatDate(order.purchasedAt)}</p>
+									</div>
+									<strong>{formatPrice(order.total)}</strong>
+								</header>
+								<ul>
+									{(order.items ?? []).map((item) => {
+										const productName = products.find((product) => product.id === item.productId)?.name
+											?? item.productName
+											?? item.productId
+
+										return (
+											<li key={`${order.orderId}-${item.productId}`}>
+												<span>{productName} × {item.quantity}</span>
+												<span>{formatPrice(item.unitPrice * item.quantity)}</span>
+											</li>
+										)
+									})}
+								</ul>
+							</article>
+						))}
+					</div>
+				) : (
+					<p className="purchase-history__empty">Asiakastilauksia ei ole vielä tehty.</p>
+				)}
 			</section>
 			<section className="admin-users" aria-labelledby="admin-users-title">
 				<header className="admin-users__heading">

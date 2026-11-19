@@ -170,7 +170,13 @@ function App() {
           element={currentUser?.isAdmin ? (
             <AdminPage
               products={products}
-              users={users.map(({ id, name, email, isAdmin }) => ({ id, name, email, isAdmin }))}
+              users={users.map(({ id, name, email, isAdmin, purchaseHistory }) => ({
+                id,
+                name,
+                email,
+                isAdmin,
+                purchaseHistory: purchaseHistory ?? [],
+              }))}
               onAddProduct={addProduct}
               onGrantAdmin={grantAdmin}
             />
