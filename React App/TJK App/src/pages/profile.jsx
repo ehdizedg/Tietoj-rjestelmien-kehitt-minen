@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { getLoyaltyBalance, getOrderLoyaltyPoints } from '../loyalty.js'
 
 const formatDate = (date) => new Intl.DateTimeFormat('fi-FI', {
 	dateStyle: 'long',
@@ -10,6 +11,7 @@ const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
 }).format(price)
 
 export default function ProfilePage({ user }) {
+	const loyaltyPoints = getLoyaltyBalance(user.purchaseHistory)
 	const productNames = new Map(
 		user.purchaseHistory.flatMap((order) => order.items).map((item) => [
 			item.productId,
@@ -29,6 +31,12 @@ export default function ProfilePage({ user }) {
 					<Link className="profile-heading__link" to="/mainPage">Takaisin kauppaan</Link>
 				</header>
 
+				<section className="loyalty-card" aria-labelledby="loyalty-points-title">
+					<h2 id="loyalty-points-title">Kanta-asiakaspisteet</h2>
+					<p className="loyalty-card__balance">{loyaltyPoints}</p>
+					<p>Ansaitset pisteen jokaista tuotteisiin käytettyä kymmentä euroa kohden. Toimituskuluista ei kerry pisteitä.</p>
+				</section>
+
 				<section className="profile-section" aria-labelledby="purchase-history-title">
 					<div className="profile-section__heading">
 						<h2 id="purchase-history-title">Ostohistoria</h2>
@@ -47,7 +55,10 @@ export default function ProfilePage({ user }) {
 												<h3>Tilaus {order.orderId}</h3>
 												<p>{formatDate(order.purchasedAt)}</p>
 											</div>
-											<strong>{formatPrice(order.total)}</strong>
+											<div className="purchase-order__totals">
+												<strong>{formatPrice(order.total)}</strong>
+												<span>+{getOrderLoyaltyPoints(order)} pistettä</span>
+											</div>
 										</header>
 										<ul>
 											{order.items.map((item) => (

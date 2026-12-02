@@ -8,13 +8,18 @@ const formatPrice = (price) => new Intl.NumberFormat('fi-FI', {
 
 export default function CartPage({ cartItems, currentUser, onQuantityChange, onRemove, onPurchase }) {
 	const [purchaseFeedback, setPurchaseFeedback] = useState({ message: '', isError: false })
+	const [checkoutOpen, setCheckoutOpen] = useState(false)
+	const [shippingMethod, setShippingMethod] = useState('pickup')
+	const [shippingAddress, setShippingAddress] = useState('')
 	const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+	const shippingCost = shippingMethod === 'home' ? 8.9 : 4.9
 
-	function handlePurchase() {
-		const result = onPurchase()
+	function handlePurchase(event) {
+		event.preventDefault()
+		const result = onPurchase({ shippingMethod, shippingAddress, shippingCost })
 		setPurchaseFeedback({
 			message: result.success
-				? `Tilaus ${result.orderId} tehtiin onnistuneesti.`
+				? `Tilaus ${result.orderId} tehtiin onnistuneesti. Pisteitä kertyi: ${result.pointsEarned}.`
 				: result.message,
 			isError: !result.success,
 		})
@@ -98,15 +103,73 @@ export default function CartPage({ cartItems, currentUser, onQuantityChange, onR
 							<span>Välisumma</span>
 							<strong>{formatPrice(subtotal)}</strong>
 						</div>
+						{checkoutOpen && (
+							<div className="cart-summary__row">
+								<span>Toimitus</span>
+								<strong>{formatPrice(shippingCost)}</strong>
+							</div>
+						)}
 						<p className="cart-summary__note">Testitilaus: maksua tai toimitusta ei käsitellä.</p>
 						<div className="cart-summary__total">
 							<span>Yhteensä</span>
-							<strong>{formatPrice(subtotal)}</strong>
+							<strong>{formatPrice(subtotal + (checkoutOpen ? shippingCost : 0))}</strong>
 						</div>
 						{currentUser ? (
-							<button className="cart-button cart-checkout" type="button" onClick={handlePurchase}>
-								Tee tilaus
-							</button>
+							checkoutOpen ? (
+								<form className="cart-shipping" onSubmit={handlePurchase}>
+									<h3>Valitse toimitustapa</h3>
+									<label className="cart-shipping__option">
+										<input
+											type="radio"
+											name="shipping-method"
+											value="pickup"
+											checked={shippingMethod === 'pickup'}
+											onChange={() => setShippingMethod('pickup')}
+										/>
+										<span>Noudan itse</span>
+										<strong>{formatPrice(4.9)}</strong>
+									</label>
+									<label className="cart-shipping__option">
+										<input
+											type="radio"
+											name="shipping-method"
+											value="home"
+											checked={shippingMethod === 'home'}
+											onChange={() => setShippingMethod('home')}
+										/>
+										<span>Kotiinkuljetus</span>
+										<strong>{formatPrice(8.9)}</strong>
+									</label>
+									<label className="login-field">
+										<span>{shippingMethod === 'pickup' ? 'Pakettiautomaatin osoite' : 'Toimitusosoite'}</span>
+										<input
+											type="text"
+											required
+											value={shippingAddress}
+											onChange={(event) => setShippingAddress(event.target.value)}
+											placeholder={shippingMethod === 'pickup' ? 'Esim. Keskuskatu 1, Helsinki' : 'Katuosoite, postinumero ja kaupunki'}
+										/>
+									</label>
+									<button className="cart-button cart-checkout" type="submit">
+										Vahvista tilaus
+									</button>
+									<button
+										className="cart-shipping__back"
+										type="button"
+										onClick={() => setCheckoutOpen(false)}
+									>
+										Takaisin ostoskoriin
+									</button>
+								</form>
+							) : (
+								<button
+									className="cart-button cart-checkout"
+									type="button"
+									onClick={() => setCheckoutOpen(true)}
+								>
+									Siirry kassalle
+								</button>
+							)
 						) : (
 							<Link className="cart-button cart-checkout" to="/login">
 								Kirjaudu sisään tilataksesi

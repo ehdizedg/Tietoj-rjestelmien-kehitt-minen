@@ -7,11 +7,14 @@ import LoginPage from './pages/login.jsx'
 import LoginSuccessPage from './pages/loginSuccess.jsx'
 import ProfilePage from './pages/profile.jsx'
 import AdminPage from './pages/Admin.jsx'
+import CashRegisterPage from './pages/cash_register.jsx'
 import { initialProducts, initialUsers } from './data.js'
+import { calculatePointsForPurchase } from './loyalty.js'
 
 const SESSION_USER_KEY = 'kirja-kauppa-user'
 const ADMIN_IDS_KEY = 'kirja-kauppa-admin-ids'
 const CUSTOMER_ORDERS_KEY = 'kirja-kauppa-customer-orders'
+const CASH_REGISTER_SALES_KEY = 'kirja-kauppa-cash-register-sales'
 
 function getSavedAdminIds() {
   try {
@@ -31,9 +34,19 @@ function getSavedCustomerOrders() {
   }
 }
 
+function getSavedRegisterSales() {
+  try {
+    const savedSales = JSON.parse(window.localStorage.getItem(CASH_REGISTER_SALES_KEY) ?? '[]')
+    return Array.isArray(savedSales) ? savedSales : []
+  } catch {
+    return []
+  }
+}
+
 function getInitialUsers() {
   const savedAdminIds = new Set(getSavedAdminIds())
   const savedCustomerOrders = getSavedCustomerOrders()
+  const savedRegisterSales = getSavedRegisterSales()
   return initialUsers.map((user) => ({
     ...user,
     isAdmin: user.isAdmin === true || savedAdminIds.has(user.id),
@@ -41,6 +54,9 @@ function getInitialUsers() {
       ...(user.purchaseHistory ?? []),
       ...savedCustomerOrders
         .filter((savedOrder) => savedOrder?.customerEmail === user.email && savedOrder.order)
+        .map(({ order }) => order),
+      ...savedRegisterSales
+        .filter((sale) => sale?.customerEmail === user.email && sale.order)
         .map(({ order }) => order),
     ],
   }))
@@ -69,6 +85,7 @@ function App() {
   const [cartItems, setCartItems] = useState([])
   const [products, setProducts] = useState(initialProducts)
   const [users, setUsers] = useState(getInitialUsers)
+  const [registerSales, setRegisterSales] = useState(getSavedRegisterSales)
   const [currentUser, setCurrentUser] = useState(getSavedUser)
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0)
 
@@ -105,11 +122,13 @@ function App() {
     setCartItems((currentItems) => currentItems.filter((item) => item.id !== productId))
   }
 
-  function purchaseCart() {
+  function purchaseCart(shipping) {
     if (!currentUser || cartItems.length === 0) {
       return { success: false, message: 'Kirjaudu sisään ja lisää tuotteita ostoskoriin.' }
     }
 
+    const subtotal = cartItems.reduce((total, item) => total + item.price * item.quantity, 0)
+    const pointsEarned = calculatePointsForPurchase(subtotal)
     const order = {
       orderId: `ORD-${Date.now()}`,
       purchasedAt: new Date().toISOString(),
@@ -119,7 +138,11 @@ function App() {
         quantity: item.quantity,
         unitPrice: item.price,
       })),
-      total: cartItems.reduce((total, item) => total + item.price * item.quantity, 0),
+      shippingMethod: shipping.shippingMethod,
+      shippingAddress: shipping.shippingAddress,
+      shippingCost: shipping.shippingCost,
+      pointsEarned,
+      total: subtotal + shipping.shippingCost,
     }
     const savedOrders = [
       { customerEmail: currentUser.email, order },
@@ -139,7 +162,88 @@ function App() {
     setCurrentUser({ ...currentUser, purchaseHistory })
     setCartItems([])
 
-    return { success: true, orderId: order.orderId }
+    return { success: true, orderId: order.orderId, pointsEarned }
+  }
+
+  function createRegisterSale({ items, customerId, paymentMethod }) {
+    if (!Array.isArray(items) || items.length === 0) {
+      return { success: false, message: 'Lisää myyntiin vähintään yksi tuote.' }
+    }
+
+    if (!['käteinen', 'kortti'].includes(paymentMethod)) {
+      return { success: false, message: 'Valitse maksutapa.' }
+    }
+
+    const saleItems = items.map((item) => {
+      const product = products.find((candidate) => candidate.id === item.productId)
+      const quantity = Number(item.quantity)
+
+      if (!product || !Number.isInteger(quantity) || quantity < 1) {
+        return null
+      }
+
+      return {
+        productId: product.id,
+        productName: product.name,
+        quantity,
+        unitPrice: product.price,
+      }
+    })
+
+    if (saleItems.some((item) => item === null)) {
+      return { success: false, message: 'Myynnissä on virheellinen tuote tai määrä.' }
+    }
+
+    const customer = customerId
+      ? users.find((user) => String(user.id) === String(customerId))
+      : null
+    if (customerId && !customer) {
+      return { success: false, message: 'Valittua asiakasta ei löytynyt.' }
+    }
+
+    const subtotal = Math.round(
+      saleItems.reduce((total, item) => total + item.unitPrice * item.quantity, 0) * 100,
+    ) / 100
+    const pointsEarned = customer ? calculatePointsForPurchase(subtotal) : 0
+    const order = {
+      orderId: `SALE-${Date.now()}`,
+      purchasedAt: new Date().toISOString(),
+      items: saleItems,
+      paymentMethod,
+      pointsEarned,
+      total: subtotal,
+    }
+    const sale = {
+      customerEmail: customer?.email ?? null,
+      customerName: customer?.name ?? 'Käteisasiakas',
+      order,
+    }
+    const updatedSales = [sale, ...registerSales]
+    const updatedUsers = customer
+      ? users.map((user) => (
+          user.id === customer.id
+            ? { ...user, purchaseHistory: [order, ...(user.purchaseHistory ?? [])] }
+            : user
+        ))
+      : users
+
+    try {
+      window.localStorage.setItem(CASH_REGISTER_SALES_KEY, JSON.stringify(updatedSales))
+    } catch {
+      return { success: false, message: 'Myyntiä ei voitu tallentaa. Yritä uudelleen.' }
+    }
+
+    setRegisterSales(updatedSales)
+    if (customer) {
+      setUsers(updatedUsers)
+      if (currentUser?.id === customer.id) {
+        setCurrentUser({ ...currentUser, purchaseHistory: updatedUsers.find(
+          (user) => user.id === customer.id,
+        ).purchaseHistory })
+      }
+    }
+
+    return { success: true, orderId: order.orderId, pointsEarned, total: subtotal }
   }
 
   function handleLogin(user) {
@@ -203,7 +307,12 @@ function App() {
           <NavLink to="/cart" className="site-nav__cart">
             Ostoskori <span className="cart-count">{cartCount}</span>
           </NavLink>
-          {currentUser?.isAdmin && <NavLink to="/admin">Hallinta</NavLink>}
+          {currentUser?.isAdmin && (
+            <>
+              <NavLink to="/cash-register">Kassa</NavLink>
+              <NavLink to="/admin">Hallinta</NavLink>
+            </>
+          )}
           {currentUser ? (
             <>
               <NavLink to="/profile">Oma tili</NavLink>
@@ -257,6 +366,22 @@ function App() {
           ) : (
             <Navigate to={currentUser ? '/mainPage' : '/login'} replace />
           )}
+        />
+        <Route
+          path="/cash-register"
+          element={currentUser?.isAdmin
+            ? <CashRegisterPage
+                users={users.map(({ id, name, email, purchaseHistory }) => ({
+                  id,
+                  name,
+                  email,
+                  purchaseHistory: purchaseHistory ?? [],
+                }))}
+                products={products}
+                registerSales={registerSales}
+                onCreateSale={createRegisterSale}
+              />
+            : <Navigate to={currentUser ? '/mainPage' : '/login'} replace />}
         />
         <Route
           path="/cart"
