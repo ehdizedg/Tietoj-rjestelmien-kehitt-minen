@@ -1,1 +1,353 @@
-[{"id":1,"name":"Cedrick McClure","email":"Vena18@hotmail.com","password":"ZzhSuCQKTDL9nRU","isAdmin":true,"purchaseHistory":[{"Id":"df7ec4f3-23ff-46af-bdbd-b72f2b9c53e0","purchasedAt":"2026-08-24T23:02:22.654Z","items":[{"productId":"4SbxPu","quantity":1,"unitPrice":79.61},{"productId":"siVVXE","quantity":5,"unitPrice":14.15},{"productId":"AeNdUK","quantity":5,"unitPrice":39},{"productId":"JA7coO","quantity":3,"unitPrice":70.38},{"productId":"lyzPeh","quantity":5,"unitPrice":23.54}]}]},{"id":2,"name":"Mr. Arvid Moore","email":"Reta.Kerluke71@yahoo.com","password":"2MSiyUJe86QgriU","isAdmin":true,"purchaseHistory":[{"Id":"d75abac3-b5ae-4b26-8691-33ebf4d39bb7","purchasedAt":"2026-08-08T19:36:29.995Z","items":[{"productId":"PuJGsH","quantity":3,"unitPrice":79.14},{"productId":"XYSLzT","quantity":3,"unitPrice":93.41},{"productId":"gJqINU","quantity":4,"unitPrice":11.64},{"productId":"AF170s","quantity":2,"unitPrice":80.29}]}]},{"id":3,"name":"Diego Fritsch","email":"Ara_Gusikowski@yahoo.com","password":"yA9pHZZ2I8ITsDg","isAdmin":true,"purchaseHistory":[{"Id":"9b279353-97cb-40dd-8c46-eba241c31f92","purchasedAt":"2026-08-21T14:16:24.103Z","items":[{"productId":"s3VvCs","quantity":4,"unitPrice":96.87},{"productId":"CoPf5R","quantity":1,"unitPrice":17.18}]}]},{"id":4,"name":"Inez Kris","email":"Alayna.Yundt@gmail.com","password":"goVypQqXGBs2tlY","isAdmin":true,"purchaseHistory":[{"Id":"e94d733e-53f3-4632-b5ab-ad5f120f2c26","purchasedAt":"2026-03-01T18:18:35.924Z","items":[{"productId":"2uLLRh","quantity":1,"unitPrice":88.22},{"productId":"yTo4kd","quantity":3,"unitPrice":7.15},{"productId":"RzmcZA","quantity":4,"unitPrice":7.93},{"productId":"J7ftPJ","quantity":5,"unitPrice":31.83},{"productId":"9rx3vN","quantity":5,"unitPrice":49.82}]}]},{"id":5,"name":"Meda Ryan","email":"Quinten2@yahoo.com","password":"cOYuFuGNrhzlHHj","isAdmin":false,"purchaseHistory":[{"Id":"a17ca7c6-d463-4c94-a6f0-b9268c9a91a0","purchasedAt":"2026-05-28T15:12:57.573Z","items":[{"productId":"SJCzQX","quantity":1,"unitPrice":52.36},{"productId":"fEn3p4","quantity":3,"unitPrice":65.72},{"productId":"wBRcmr","quantity":3,"unitPrice":59.37},{"productId":"28wi4q","quantity":1,"unitPrice":79.39}]}]},{"id":6,"name":"Gabrielle Heaney IV","email":"Keagan69@hotmail.com","password":"Lp51q2dheXZhRD6","isAdmin":true,"purchaseHistory":[{"Id":"eef1730b-d9ae-4e6d-b197-09b1b4b3226a","purchasedAt":"2026-03-10T19:04:56.814Z","items":[{"productId":"buzOob","quantity":4,"unitPrice":72.67},{"productId":"OOneeY","quantity":4,"unitPrice":9.51},{"productId":"LaFmq4","quantity":4,"unitPrice":95.22},{"productId":"qSGg7Q","quantity":1,"unitPrice":47.59},{"productId":"z3yJj1","quantity":4,"unitPrice":31.7}]}]},{"id":7,"name":"Mr. Jimmie Spinka","email":"Eugene35@hotmail.com","password":"1yPKDNJeTtajVnu","isAdmin":true,"purchaseHistory":[{"Id":"f686d92b-ffc3-452b-b949-bef31c4a45aa","purchasedAt":"2025-12-07T23:26:38.145Z","items":[{"productId":"EQ3d2G","quantity":2,"unitPrice":88.77},{"productId":"zfnk6X","quantity":1,"unitPrice":25.75},{"productId":"DOToBx","quantity":5,"unitPrice":56.57}]}]},{"id":8,"name":"Jamal Corkery","email":"Deangelo_Baumbach36@gmail.com","password":"QoYLh6tZL8Bq71d","isAdmin":false,"purchaseHistory":[{"Id":"6c4f4c41-60fc-49e0-b423-c2c5b43ea4c5","purchasedAt":"2026-08-11T22:19:48.735Z","items":[{"productId":"lTvhFh","quantity":5,"unitPrice":56.51},{"productId":"Rpjndd","quantity":4,"unitPrice":15.05},{"productId":"sEFdod","quantity":4,"unitPrice":90.74},{"productId":"iY13LW","quantity":2,"unitPrice":89.59}]}]},{"id":9,"name":"Camille Nitzsche","email":"Rodrick.Leannon@gmail.com","password":"959jluEhqPXHtnE","isAdmin":true,"purchaseHistory":[{"Id":"ed580c1a-b282-4318-b587-3db7b723a7b2","purchasedAt":"2026-08-25T04:55:55.451Z","items":[{"productId":"kss0z3","quantity":2,"unitPrice":22.52}]}]},{"id":10,"name":"Kara Keebler","email":"Rosario.Tillman30@hotmail.com","password":"ojjywKu_WqokLh7","isAdmin":false,"purchaseHistory":[{"Id":"9262169b-22d2-47ad-b66c-c0b9ac54f021","purchasedAt":"2025-12-20T00:16:56.059Z","items":[{"productId":"tl3zXL","quantity":5,"unitPrice":27.53},{"productId":"jLiGJx","quantity":2,"unitPrice":48.16},{"productId":"cHpT2V","quantity":4,"unitPrice":26.69},{"productId":"fAmzbO","quantity":4,"unitPrice":97.06}]}]},{"id":11,"name":"Adella Gibson","email":"Hermina.Schmidt77@hotmail.com","password":"0iuIoH16m3K9vWq","isAdmin":false,"purchaseHistory":[{"Id":"b6556fd6-a316-4656-b7b5-492b5b6ee234","purchasedAt":"2026-03-07T15:45:40.102Z","items":[{"productId":"sNHQbA","quantity":4,"unitPrice":25.04},{"productId":"2XLDuF","quantity":1,"unitPrice":55.67}]}]},{"id":12,"name":"Darby Raynor-Ankunding","email":"Garnett.Ryan@yahoo.com","password":"YSAZoo60MwZFSFe","isAdmin":false,"purchaseHistory":[{"Id":"644944c2-b00d-4e35-aa34-187b21125d53","purchasedAt":"2026-03-21T11:21:58.159Z","items":[{"productId":"qBDM7k","quantity":5,"unitPrice":68.3},{"productId":"pfSrB4","quantity":1,"unitPrice":41.1},{"productId":"zP6Qj7","quantity":2,"unitPrice":87.72}]}]},{"id":13,"name":"Mr. Lincoln Carter","email":"Frederik56@gmail.com","password":"OZMmX7I4OfmHt8k","isAdmin":true,"purchaseHistory":[{"Id":"d3eab90b-2dae-452c-875c-487580a0cf6f","purchasedAt":"2026-05-16T03:38:36.806Z","items":[{"productId":"z7EkiR","quantity":1,"unitPrice":28.67},{"productId":"MUsLqq","quantity":5,"unitPrice":31.91},{"productId":"nJ9Q0u","quantity":5,"unitPrice":66.11}]}]},{"id":14,"name":"Lilliana Kihn","email":"Nya.Wiza65@hotmail.com","password":"dFkDouEJINkSkat","isAdmin":true,"purchaseHistory":[{"Id":"0dfc9777-0b11-4876-8a66-d40c1e10c140","purchasedAt":"2026-10-15T01:09:05.919Z","items":[{"productId":"I3cPNM","quantity":5,"unitPrice":87.12}]}]},{"id":15,"name":"Juvenal Dietrich","email":"Micah_Senger@yahoo.com","password":"gW2Q5N84xvt7wHV","isAdmin":false,"purchaseHistory":[{"Id":"5f08ab76-8d1a-44f1-a961-499971889146","purchasedAt":"2026-02-19T14:39:25.678Z","items":[{"productId":"3IZoSo","quantity":4,"unitPrice":51.93},{"productId":"hJkHuk","quantity":3,"unitPrice":8.15},{"productId":"2ogotd","quantity":4,"unitPrice":32.1}]}]},{"id":16,"name":"Belinda Mann","email":"Sabrina_Pfannerstill66@yahoo.com","password":"LnlzT7NvPOnVXWU","isAdmin":false,"purchaseHistory":[{"Id":"8b0d8e5e-9486-4fff-a501-0c4aaff7c72f","purchasedAt":"2026-04-01T01:24:25.771Z","items":[{"productId":"Xbx1LJ","quantity":3,"unitPrice":74.97}]}]},{"id":17,"name":"Kristen Schinner","email":"Rebecca66@hotmail.com","password":"ZCV14JuXOyaBQ0_","isAdmin":false,"purchaseHistory":[{"Id":"2ef13e53-db4e-498b-ae22-16279405860b","purchasedAt":"2025-11-29T15:37:13.882Z","items":[{"productId":"NKrYjg","quantity":5,"unitPrice":10.88}]}]},{"id":18,"name":"Katelin Haag","email":"Domenick.Vandervort@hotmail.com","password":"86x5l3p3lYOVkL6","isAdmin":false,"purchaseHistory":[{"Id":"ee7978ed-493c-4152-bddd-2d0119cb2c33","purchasedAt":"2026-04-18T08:07:07.809Z","items":[{"productId":"iX4kIY","quantity":5,"unitPrice":7.16},{"productId":"i4Y59R","quantity":4,"unitPrice":56.28},{"productId":"78uBqD","quantity":3,"unitPrice":19.62},{"productId":"TuWsLH","quantity":3,"unitPrice":90.15}]}]},{"id":19,"name":"Dr. Clint Mills","email":"Elva_Runte@yahoo.com","password":"GkJeIAsA4zVN1Pr","isAdmin":true,"purchaseHistory":[{"Id":"2102b6e0-3bf0-4dc2-808a-2643892604f4","purchasedAt":"2026-09-13T02:08:01.540Z","items":[{"productId":"OJFG63","quantity":4,"unitPrice":28.22},{"productId":"qSZXfL","quantity":1,"unitPrice":63.99},{"productId":"knVfVe","quantity":5,"unitPrice":96.59},{"productId":"E42aEt","quantity":1,"unitPrice":99.1},{"productId":"E4NbLu","quantity":2,"unitPrice":52.99}]}]},{"id":20,"name":"Penelope Mante-Leuschke","email":"Olivia62@hotmail.com","password":"akAoEppZx9RB3BF","isAdmin":true,"purchaseHistory":[{"Id":"e54a3d84-70b4-4d96-b789-88c3ec9d8586","purchasedAt":"2026-03-02T03:16:18.474Z","items":[{"productId":"c3fL0B","quantity":2,"unitPrice":83.5}]}]}]
+[
+  {
+    "id": 1,
+    "name": "Cedrick McClure",
+    "email": "Vena18@hotmail.com",
+    "password": "ZzhSuCQKTDL9nRU",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "df7ec4f3-23ff-46af-bdbd-b72f2b9c53e0",
+        "purchasedAt": "2026-08-24T23:02:22.654Z",
+        "items": [
+          { "productId": "4SbxPu", "quantity": 1, "unitPrice": 79.61 },
+          { "productId": "siVVXE", "quantity": 5, "unitPrice": 14.15 },
+          { "productId": "AeNdUK", "quantity": 5, "unitPrice": 39 },
+          { "productId": "JA7coO", "quantity": 3, "unitPrice": 70.38 },
+          { "productId": "lyzPeh", "quantity": 5, "unitPrice": 23.54 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Mr. Arvid Moore",
+    "email": "Reta.Kerluke71@yahoo.com",
+    "password": "2MSiyUJe86QgriU",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "d75abac3-b5ae-4b26-8691-33ebf4d39bb7",
+        "purchasedAt": "2026-08-08T19:36:29.995Z",
+        "items": [
+          { "productId": "PuJGsH", "quantity": 3, "unitPrice": 79.14 },
+          { "productId": "XYSLzT", "quantity": 3, "unitPrice": 93.41 },
+          { "productId": "gJqINU", "quantity": 4, "unitPrice": 11.64 },
+          { "productId": "AF170s", "quantity": 2, "unitPrice": 80.29 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Diego Fritsch",
+    "email": "Ara_Gusikowski@yahoo.com",
+    "password": "yA9pHZZ2I8ITsDg",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "9b279353-97cb-40dd-8c46-eba241c31f92",
+        "purchasedAt": "2026-08-21T14:16:24.103Z",
+        "items": [
+          { "productId": "s3VvCs", "quantity": 4, "unitPrice": 96.87 },
+          { "productId": "CoPf5R", "quantity": 1, "unitPrice": 17.18 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Inez Kris",
+    "email": "Alayna.Yundt@gmail.com",
+    "password": "goVypQqXGBs2tlY",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "e94d733e-53f3-4632-b5ab-ad5f120f2c26",
+        "purchasedAt": "2026-03-01T18:18:35.924Z",
+        "items": [
+          { "productId": "2uLLRh", "quantity": 1, "unitPrice": 88.22 },
+          { "productId": "yTo4kd", "quantity": 3, "unitPrice": 7.15 },
+          { "productId": "RzmcZA", "quantity": 4, "unitPrice": 7.93 },
+          { "productId": "J7ftPJ", "quantity": 5, "unitPrice": 31.83 },
+          { "productId": "9rx3vN", "quantity": 5, "unitPrice": 49.82 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Meda Ryan",
+    "email": "Quinten2@yahoo.com",
+    "password": "cOYuFuGNrhzlHHj",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "a17ca7c6-d463-4c94-a6f0-b9268c9a91a0",
+        "purchasedAt": "2026-05-28T15:12:57.573Z",
+        "items": [
+          { "productId": "SJCzQX", "quantity": 1, "unitPrice": 52.36 },
+          { "productId": "fEn3p4", "quantity": 3, "unitPrice": 65.72 },
+          { "productId": "wBRcmr", "quantity": 3, "unitPrice": 59.37 },
+          { "productId": "28wi4q", "quantity": 1, "unitPrice": 79.39 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Gabrielle Heaney IV",
+    "email": "Keagan69@hotmail.com",
+    "password": "Lp51q2dheXZhRD6",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "eef1730b-d9ae-4e6d-b197-09b1b4b3226a",
+        "purchasedAt": "2026-03-10T19:04:56.814Z",
+        "items": [
+          { "productId": "buzOob", "quantity": 4, "unitPrice": 72.67 },
+          { "productId": "OOneeY", "quantity": 4, "unitPrice": 9.51 },
+          { "productId": "LaFmq4", "quantity": 4, "unitPrice": 95.22 },
+          { "productId": "qSGg7Q", "quantity": 1, "unitPrice": 47.59 },
+          { "productId": "z3yJj1", "quantity": 4, "unitPrice": 31.7 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Mr. Jimmie Spinka",
+    "email": "Eugene35@hotmail.com",
+    "password": "1yPKDNJeTtajVnu",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "f686d92b-ffc3-452b-b949-bef31c4a45aa",
+        "purchasedAt": "2025-12-07T23:26:38.145Z",
+        "items": [
+          { "productId": "EQ3d2G", "quantity": 2, "unitPrice": 88.77 },
+          { "productId": "zfnk6X", "quantity": 1, "unitPrice": 25.75 },
+          { "productId": "DOToBx", "quantity": 5, "unitPrice": 56.57 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Jamal Corkery",
+    "email": "Deangelo_Baumbach36@gmail.com",
+    "password": "QoYLh6tZL8Bq71d",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "6c4f4c41-60fc-49e0-b423-c2c5b43ea4c5",
+        "purchasedAt": "2026-08-11T22:19:48.735Z",
+        "items": [
+          { "productId": "lTvhFh", "quantity": 5, "unitPrice": 56.51 },
+          { "productId": "Rpjndd", "quantity": 4, "unitPrice": 15.05 },
+          { "productId": "sEFdod", "quantity": 4, "unitPrice": 90.74 },
+          { "productId": "iY13LW", "quantity": 2, "unitPrice": 89.59 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Camille Nitzsche",
+    "email": "Rodrick.Leannon@gmail.com",
+    "password": "959jluEhqPXHtnE",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "ed580c1a-b282-4318-b587-3db7b723a7b2",
+        "purchasedAt": "2026-08-25T04:55:55.451Z",
+        "items": [{ "productId": "kss0z3", "quantity": 2, "unitPrice": 22.52 }]
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Kara Keebler",
+    "email": "Rosario.Tillman30@hotmail.com",
+    "password": "ojjywKu_WqokLh7",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "9262169b-22d2-47ad-b66c-c0b9ac54f021",
+        "purchasedAt": "2025-12-20T00:16:56.059Z",
+        "items": [
+          { "productId": "tl3zXL", "quantity": 5, "unitPrice": 27.53 },
+          { "productId": "jLiGJx", "quantity": 2, "unitPrice": 48.16 },
+          { "productId": "cHpT2V", "quantity": 4, "unitPrice": 26.69 },
+          { "productId": "fAmzbO", "quantity": 4, "unitPrice": 97.06 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Adella Gibson",
+    "email": "Hermina.Schmidt77@hotmail.com",
+    "password": "0iuIoH16m3K9vWq",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "b6556fd6-a316-4656-b7b5-492b5b6ee234",
+        "purchasedAt": "2026-03-07T15:45:40.102Z",
+        "items": [
+          { "productId": "sNHQbA", "quantity": 4, "unitPrice": 25.04 },
+          { "productId": "2XLDuF", "quantity": 1, "unitPrice": 55.67 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Darby Raynor-Ankunding",
+    "email": "Garnett.Ryan@yahoo.com",
+    "password": "YSAZoo60MwZFSFe",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "644944c2-b00d-4e35-aa34-187b21125d53",
+        "purchasedAt": "2026-03-21T11:21:58.159Z",
+        "items": [
+          { "productId": "qBDM7k", "quantity": 5, "unitPrice": 68.3 },
+          { "productId": "pfSrB4", "quantity": 1, "unitPrice": 41.1 },
+          { "productId": "zP6Qj7", "quantity": 2, "unitPrice": 87.72 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Mr. Lincoln Carter",
+    "email": "Frederik56@gmail.com",
+    "password": "OZMmX7I4OfmHt8k",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "d3eab90b-2dae-452c-875c-487580a0cf6f",
+        "purchasedAt": "2026-05-16T03:38:36.806Z",
+        "items": [
+          { "productId": "z7EkiR", "quantity": 1, "unitPrice": 28.67 },
+          { "productId": "MUsLqq", "quantity": 5, "unitPrice": 31.91 },
+          { "productId": "nJ9Q0u", "quantity": 5, "unitPrice": 66.11 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Lilliana Kihn",
+    "email": "Nya.Wiza65@hotmail.com",
+    "password": "dFkDouEJINkSkat",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "0dfc9777-0b11-4876-8a66-d40c1e10c140",
+        "purchasedAt": "2026-10-15T01:09:05.919Z",
+        "items": [{ "productId": "I3cPNM", "quantity": 5, "unitPrice": 87.12 }]
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Juvenal Dietrich",
+    "email": "Micah_Senger@yahoo.com",
+    "password": "gW2Q5N84xvt7wHV",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "5f08ab76-8d1a-44f1-a961-499971889146",
+        "purchasedAt": "2026-02-19T14:39:25.678Z",
+        "items": [
+          { "productId": "3IZoSo", "quantity": 4, "unitPrice": 51.93 },
+          { "productId": "hJkHuk", "quantity": 3, "unitPrice": 8.15 },
+          { "productId": "2ogotd", "quantity": 4, "unitPrice": 32.1 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Belinda Mann",
+    "email": "Sabrina_Pfannerstill66@yahoo.com",
+    "password": "LnlzT7NvPOnVXWU",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "8b0d8e5e-9486-4fff-a501-0c4aaff7c72f",
+        "purchasedAt": "2026-04-01T01:24:25.771Z",
+        "items": [{ "productId": "Xbx1LJ", "quantity": 3, "unitPrice": 74.97 }]
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Kristen Schinner",
+    "email": "Rebecca66@hotmail.com",
+    "password": "ZCV14JuXOyaBQ0_",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "2ef13e53-db4e-498b-ae22-16279405860b",
+        "purchasedAt": "2025-11-29T15:37:13.882Z",
+        "items": [{ "productId": "NKrYjg", "quantity": 5, "unitPrice": 10.88 }]
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Katelin Haag",
+    "email": "Domenick.Vandervort@hotmail.com",
+    "password": "86x5l3p3lYOVkL6",
+    "isAdmin": false,
+    "purchaseHistory": [
+      {
+        "Id": "ee7978ed-493c-4152-bddd-2d0119cb2c33",
+        "purchasedAt": "2026-04-18T08:07:07.809Z",
+        "items": [
+          { "productId": "iX4kIY", "quantity": 5, "unitPrice": 7.16 },
+          { "productId": "i4Y59R", "quantity": 4, "unitPrice": 56.28 },
+          { "productId": "78uBqD", "quantity": 3, "unitPrice": 19.62 },
+          { "productId": "TuWsLH", "quantity": 3, "unitPrice": 90.15 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Dr. Clint Mills",
+    "email": "Elva_Runte@yahoo.com",
+    "password": "GkJeIAsA4zVN1Pr",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "2102b6e0-3bf0-4dc2-808a-2643892604f4",
+        "purchasedAt": "2026-09-13T02:08:01.540Z",
+        "items": [
+          { "productId": "OJFG63", "quantity": 4, "unitPrice": 28.22 },
+          { "productId": "qSZXfL", "quantity": 1, "unitPrice": 63.99 },
+          { "productId": "knVfVe", "quantity": 5, "unitPrice": 96.59 },
+          { "productId": "E42aEt", "quantity": 1, "unitPrice": 99.1 },
+          { "productId": "E4NbLu", "quantity": 2, "unitPrice": 52.99 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Penelope Mante-Leuschke",
+    "email": "Olivia62@hotmail.com",
+    "password": "akAoEppZx9RB3BF",
+    "isAdmin": true,
+    "purchaseHistory": [
+      {
+        "Id": "e54a3d84-70b4-4d96-b789-88c3ec9d8586",
+        "purchasedAt": "2026-03-02T03:16:18.474Z",
+        "items": [{ "productId": "c3fL0B", "quantity": 2, "unitPrice": 83.5 }]
+      }
+    ]
+  }
+]

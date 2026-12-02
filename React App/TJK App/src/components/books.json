@@ -1,1 +1,142 @@
-[{"id":1,"name":"Fantastic Gold Keyboard","description":"Featuring Californium-enhanced technology, our Salad offers unparalleled perky performance","price":"574.51","genre":"Western"},{"id":2,"name":"Elegant Ceramic Salad","description":"The Marcelina Sausages is the latest in a series of good products from Lubowitz, Kemmer-Hauck and Fadel","price":"627.69","genre":"Classic"},{"id":3,"name":"Bespoke Aluminum Bacon","description":"Professional-grade Pizza perfect for creative training and recreational use","price":"784.99","genre":"Mystery"},{"id":4,"name":"Ergonomic Wooden Tuna","description":"Professional-grade Towels perfect for rare training and recreational use","price":"544.35","genre":"Western"},{"id":5,"name":"Modern Cotton Shoes","description":"Featuring Curium-enhanced technology, our Tuna offers unparalleled ill performance","price":"571.75","genre":"Science Fiction"},{"id":6,"name":"Recycled Wooden Pizza","description":"Discover the inborn new Bike with an exciting mix of Rubber ingredients","price":"508.19","genre":"Poetry"},{"id":7,"name":"Rustic Cotton Salad","description":"Discover the hamster-like agility of our Chicken, perfect for likable users","price":"287.09","genre":"Young Adult"},{"id":8,"name":"Handmade Silk Bike","description":"Savor the smoky essence in our Cheese, designed for bleak culinary adventures","price":"144.39","genre":"Memoir"},{"id":9,"name":"Luxurious Bamboo Car","description":"The lavender Bike combines Eritrea aesthetics with Thorium-based durability","price":"816.35","genre":"Classic"},{"id":10,"name":"Handmade Gold Fish","description":"Discover the minor new Fish with an exciting mix of Gold ingredients","price":"267.94","genre":"Western"},{"id":11,"name":"Licensed Rubber Ball","description":"The violet Keyboard combines Bangladesh aesthetics with Tungsten-based durability","price":"746.40","genre":"Mystery"},{"id":12,"name":"Handmade Plastic Shoes","description":"Our zesty-inspired Sausages brings a taste of luxury to your awesome lifestyle","price":"991.15","genre":"Horror"},{"id":13,"name":"Unbranded Bronze Tuna","description":"New turquoise Fish with ergonomic design for short comfort","price":"444.80","genre":"Biography"},{"id":14,"name":"Licensed Steel Pants","description":"The ivory Chicken combines Northern Mariana Islands aesthetics with Selenium-based durability","price":"87.29","genre":"Graphic Novel"},{"id":15,"name":"Bespoke Granite Chair","description":"Ergonomic Pants designed with Gold for noteworthy performance","price":"161.81","genre":"Poetry"},{"id":16,"name":"Frozen Plastic Shirt","description":"Discover the extroverted new Sausages with an exciting mix of Bronze ingredients","price":"261.39","genre":"Comic"},{"id":17,"name":"Oriental Cotton Pizza","description":"Discover the junior new Fish with an exciting mix of Metal ingredients","price":"920.69","genre":"Fantasy"},{"id":18,"name":"Incredible Concrete Salad","description":"Innovative Keyboard featuring diligent technology and Cotton construction","price":"203.45","genre":"Science Fiction"},{"id":19,"name":"Tasty Silk Keyboard","description":"The Optional eco-centric moratorium Car offers reliable performance and coarse design","price":"880.75","genre":"Biography"},{"id":20,"name":"Soft Cotton Pants","description":"Our juicy-inspired Hat brings a taste of luxury to your valuable lifestyle","price":"670.69","genre":"Mystery"}]
+[
+  {
+    "id": 1,
+    "name": "Fantastic Gold Keyboard",
+    "description": "Featuring Californium-enhanced technology, our Salad offers unparalleled perky performance",
+    "price": "574.51",
+    "genre": "Western"
+  },
+  {
+    "id": 2,
+    "name": "Elegant Ceramic Salad",
+    "description": "The Marcelina Sausages is the latest in a series of good products from Lubowitz, Kemmer-Hauck and Fadel",
+    "price": "627.69",
+    "genre": "Classic"
+  },
+  {
+    "id": 3,
+    "name": "Bespoke Aluminum Bacon",
+    "description": "Professional-grade Pizza perfect for creative training and recreational use",
+    "price": "784.99",
+    "genre": "Mystery"
+  },
+  {
+    "id": 4,
+    "name": "Ergonomic Wooden Tuna",
+    "description": "Professional-grade Towels perfect for rare training and recreational use",
+    "price": "544.35",
+    "genre": "Western"
+  },
+  {
+    "id": 5,
+    "name": "Modern Cotton Shoes",
+    "description": "Featuring Curium-enhanced technology, our Tuna offers unparalleled ill performance",
+    "price": "571.75",
+    "genre": "Science Fiction"
+  },
+  {
+    "id": 6,
+    "name": "Recycled Wooden Pizza",
+    "description": "Discover the inborn new Bike with an exciting mix of Rubber ingredients",
+    "price": "508.19",
+    "genre": "Poetry"
+  },
+  {
+    "id": 7,
+    "name": "Rustic Cotton Salad",
+    "description": "Discover the hamster-like agility of our Chicken, perfect for likable users",
+    "price": "287.09",
+    "genre": "Young Adult"
+  },
+  {
+    "id": 8,
+    "name": "Handmade Silk Bike",
+    "description": "Savor the smoky essence in our Cheese, designed for bleak culinary adventures",
+    "price": "144.39",
+    "genre": "Memoir"
+  },
+  {
+    "id": 9,
+    "name": "Luxurious Bamboo Car",
+    "description": "The lavender Bike combines Eritrea aesthetics with Thorium-based durability",
+    "price": "816.35",
+    "genre": "Classic"
+  },
+  {
+    "id": 10,
+    "name": "Handmade Gold Fish",
+    "description": "Discover the minor new Fish with an exciting mix of Gold ingredients",
+    "price": "267.94",
+    "genre": "Western"
+  },
+  {
+    "id": 11,
+    "name": "Licensed Rubber Ball",
+    "description": "The violet Keyboard combines Bangladesh aesthetics with Tungsten-based durability",
+    "price": "746.40",
+    "genre": "Mystery"
+  },
+  {
+    "id": 12,
+    "name": "Handmade Plastic Shoes",
+    "description": "Our zesty-inspired Sausages brings a taste of luxury to your awesome lifestyle",
+    "price": "991.15",
+    "genre": "Horror"
+  },
+  {
+    "id": 13,
+    "name": "Unbranded Bronze Tuna",
+    "description": "New turquoise Fish with ergonomic design for short comfort",
+    "price": "444.80",
+    "genre": "Biography"
+  },
+  {
+    "id": 14,
+    "name": "Licensed Steel Pants",
+    "description": "The ivory Chicken combines Northern Mariana Islands aesthetics with Selenium-based durability",
+    "price": "87.29",
+    "genre": "Graphic Novel"
+  },
+  {
+    "id": 15,
+    "name": "Bespoke Granite Chair",
+    "description": "Ergonomic Pants designed with Gold for noteworthy performance",
+    "price": "161.81",
+    "genre": "Poetry"
+  },
+  {
+    "id": 16,
+    "name": "Frozen Plastic Shirt",
+    "description": "Discover the extroverted new Sausages with an exciting mix of Bronze ingredients",
+    "price": "261.39",
+    "genre": "Comic"
+  },
+  {
+    "id": 17,
+    "name": "Oriental Cotton Pizza",
+    "description": "Discover the junior new Fish with an exciting mix of Metal ingredients",
+    "price": "920.69",
+    "genre": "Fantasy"
+  },
+  {
+    "id": 18,
+    "name": "Incredible Concrete Salad",
+    "description": "Innovative Keyboard featuring diligent technology and Cotton construction",
+    "price": "203.45",
+    "genre": "Science Fiction"
+  },
+  {
+    "id": 19,
+    "name": "Tasty Silk Keyboard",
+    "description": "The Optional eco-centric moratorium Car offers reliable performance and coarse design",
+    "price": "880.75",
+    "genre": "Biography"
+  },
+  {
+    "id": 20,
+    "name": "Soft Cotton Pants",
+    "description": "Our juicy-inspired Hat brings a taste of luxury to your valuable lifestyle",
+    "price": "670.69",
+    "genre": "Mystery"
+  }
+]
