@@ -242,24 +242,6 @@ export default function CashRegisterPage({ users, products, registerSales, onCre
 		)
 	}
 
-	function downloadReturns() {
-		try {
-			const file = new Blob([JSON.stringify(returns, null, 2)], {
-				type: 'application/json',
-			})
-			const downloadUrl = URL.createObjectURL(file)
-			const link = document.createElement('a')
-			link.href = downloadUrl
-			link.download = 'returns.json'
-			document.body.appendChild(link)
-			link.click()
-			link.remove()
-			window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000)
-		} catch {
-			setReturnMessage('Palautustiedoston lataus ei onnistunut.')
-		}
-	}
-
 	return (
 		<main className="cash-register-page">
 			<header className="cash-register" aria-labelledby="cash-register-title">
@@ -498,16 +480,7 @@ export default function CashRegisterPage({ users, products, registerSales, onCre
 				<section className="profile-section cash-register-results cash-register-returns" aria-labelledby="cash-returns-title">
 					<div className="profile-section__heading">
 						<h2 id="cash-returns-title">Palautukset</h2>
-						<div className="cash-register-returns__heading-actions">
-							<span>{returns.length} palautusta</span>
-							<button
-								className="cash-register__secondary-button"
-								type="button"
-								onClick={downloadReturns}
-							>
-								Lataa returns.json
-							</button>
-						</div>
+						<span>{returns.length} palautusta</span>
 					</div>
 					<p className="cash-register__loyalty-note">
 						Palautukset tallentuvat tähän selaimeen. Valitse hyvitystapa ja suorita maksu asiakkaalle kassalla tai korttipäätteellä ennen vahvistamista.

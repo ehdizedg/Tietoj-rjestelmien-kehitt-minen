@@ -370,12 +370,6 @@
   font-size: 18px;
 }
 
-.cash-register-returns__heading-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
 .cash-register-returns__form {
   display: grid;
   gap: 16px;
@@ -1885,12 +1879,6 @@
     max-width: 100%;
     box-sizing: border-box;
     font-size: 18px;
-  }
-
-  .cash-register-returns__heading-actions {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
   }
 
   .cash-register__lookup-row {
